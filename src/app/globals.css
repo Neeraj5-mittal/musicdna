@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #a78bfa;
+  --color-primary-container: #7c3aed;
+  --color-background: #09090b;
+  --color-surface: #0c0c0f;
+  --color-surface-container: #121215;
+  --color-surface-bright: #18181b;
+  --color-outline: #52525b;
+  --color-outline-variant: #27272a;
+  --color-emerald: #34d399;
+  --color-error: #ef4444;
+}
+
+:root {
+  --background: #09090b;
+  --foreground: #fafafa;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist), Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Base Styles */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism / Surface Utilities */
+.surface-panel {
+  background: #121215;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+}
+
+.surface-card {
+  background: #121215;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.surface-card:hover {
+  background: #18181b;
+}
+
+/* Glow Effects */
+.glow-primary {
+  box-shadow: 0 0 30px rgba(167, 139, 250, 0.2);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+}
+
+/* Focus Rings */
+*:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}

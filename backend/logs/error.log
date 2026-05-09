@@ -1,0 +1,37 @@
+[09:54:31] [31merror[39m: [31mRedis error:[39m
+AggregateError: 
+    at internalConnectMultiple (node:net:1134:18)
+    at afterConnectMultiple (node:net:1715:7)
+[09:55:54] [31merror[39m: [31mRedis error:[39m
+[09:55:54] [31merror[39m: [31mRedis connection failed initially: Connection is closed.[39m
+Error: Connection is closed.
+    at EventEmitter.connectionCloseHandler (C:\Users\Neeraj Mittal\.gemini\antigravity\scratch\musicdna\backend\node_modules\ioredis\built\Redis.js:208:28)
+    at Object.onceWrapper (node:events:623:26)
+    at EventEmitter.emit (node:events:508:28)
+    at processTicksAndRejections (node:internal/process/task_queues:84:11)
+[09:55:54] [31merror[39m: [31mRedis error:[39m
+[09:55:55] [31merror[39m: [31mRedis error:[39m
+[09:55:55] [31merror[39m: [31mRedis error:[39m
+[09:55:56] [31merror[39m: [31mRedis error:[39m
+[09:55:57] [31merror[39m: [31mRedis error:[39m
+[09:55:57] [31merror[39m: [31mRedis: Max retries reached[39m
+[09:56:18] [31merror[39m: [31mRedis error:[39m
+[09:56:18] [31merror[39m: [31mRedis connection failed initially: Connection is closed.[39m
+Error: Connection is closed.
+    at EventEmitter.connectionCloseHandler (C:\Users\Neeraj Mittal\.gemini\antigravity\scratch\musicdna\backend\node_modules\ioredis\built\Redis.js:208:28)
+    at Object.onceWrapper (node:events:623:26)
+    at EventEmitter.emit (node:events:508:28)
+    at processTicksAndRejections (node:internal/process/task_queues:84:11)
+[09:56:56] [31merror[39m: [31mRedis error:[39m
+[09:56:56] [31merror[39m: [31mRedis connection failed initially: Connection is closed.[39m
+Error: Connection is closed.
+    at EventEmitter.connectionCloseHandler (C:\Users\Neeraj Mittal\.gemini\antigravity\scratch\musicdna\backend\node_modules\ioredis\built\Redis.js:208:28)
+    at Object.onceWrapper (node:events:623:26)
+    at EventEmitter.emit (node:events:508:28)
+    at processTicksAndRejections (node:internal/process/task_queues:84:11)
+[09:56:57] [31merror[39m: [31mRedis error:[39m
+[09:56:57] [31merror[39m: [31mRedis error:[39m
+[09:56:58] [31merror[39m: [31mRedis error:[39m
+[09:56:58] [31merror[39m: [31mRedis error:[39m
+[09:56:59] [31merror[39m: [31mRedis error:[39m
+[09:56:59] [31merror[39m: [31mRedis: Max retries reached[39m

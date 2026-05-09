@@ -1,0 +1,162 @@
+// MusicDNA — Prisma Schema
+// Full database schema for AI-Powered Spotify Personality Analyzer
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id              String           @id @default(uuid())
+  email           String           @unique
+  displayName     String?
+  avatarUrl       String?
+  country         String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  lastLoginAt     DateTime         @default(now())
+  isActive        Boolean          @default(true)
+
+  spotifyProfile  SpotifyProfile?
+  listeningStats  ListeningStats[]
+  personalityResults PersonalityResult[]
+  generatedCards  GeneratedCard[]
+  sharedLinks     SharedLink[]
+  sessions        Session[]
+
+  @@index([email])
+  @@index([createdAt])
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  accessToken  String   @db.Text
+  refreshToken String   @db.Text
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  userAgent    String?
+  ipAddress    String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model SpotifyProfile {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  spotifyId       String   @unique
+  spotifyUri      String?
+  product         String?  // "premium", "free"
+  followers       Int      @default(0)
+  profileUrl      String?
+  accessToken     String   @db.Text
+  refreshToken    String   @db.Text
+  tokenExpiresAt  DateTime
+  scopes          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([spotifyId])
+}
+
+model ListeningStats {
+  id              String   @id @default(uuid())
+  userId          String
+  timeRange       String   // "short_term", "medium_term", "long_term"
+  topArtists      Json     // Array of artist objects
+  topTracks       Json     // Array of track objects
+  recentlyPlayed  Json?    // Array of recently played
+  genres          Json     // Genre distribution map
+  audioFeatures   Json     // Aggregated audio features
+  artistMetadata  Json?    // Extended artist info
+  listeningTrends Json?    // Temporal patterns
+  totalTracks     Int      @default(0)
+  totalArtists    Int      @default(0)
+  uniqueGenres    Int      @default(0)
+  avgPopularity   Float    @default(0)
+  fetchedAt       DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, timeRange])
+  @@index([fetchedAt])
+}
+
+model PersonalityResult {
+  id                String   @id @default(uuid())
+  userId            String
+  archetype         String   // "Midnight Dreamer", "Chaos Romantic", etc.
+  archetypeEmoji    String?
+  moodProfile       Json     // { valence, energy, danceability, etc. }
+  introExtroScore   Float    // 0-100, 0 = introvert, 100 = extrovert
+  chaosIndex        Float    // 0-100
+  emotionalProfile  Json     // Detailed emotional breakdown
+  focusScore        Float    // 0-100
+  nightOwlScore     Float    // 0-100
+  genreDNA          Json     // Genre composition percentages
+  auraColors        Json     // Array of hex colors
+  alterEgo          Json?    // AI-generated alter ego
+  aiInsights        Json?    // AI-generated personality insights
+  roastText         String?  @db.Text
+  shareQuote        String?
+  listeningAura     String?  @db.Text
+  popularityBalance Float    @default(50)
+  explicitnessScore Float    @default(0)
+  repetitionScore   Float    @default(0)
+  diversityScore    Float    @default(0)
+  timeRange         String   @default("medium_term")
+  version           Int      @default(1)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, timeRange])
+  @@index([archetype])
+  @@index([createdAt])
+}
+
+model GeneratedCard {
+  id            String   @id @default(uuid())
+  userId        String
+  resultId      String
+  cardType      String   // "instagram_story", "twitter", "mobile"
+  imageUrl      String?
+  imageData     String?  @db.Text  // Base64 for server-side storage
+  cardConfig    Json     // Layout, colors, content config
+  downloadCount Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([resultId])
+}
+
+model SharedLink {
+  id            String   @id @default(uuid())
+  userId        String
+  resultId      String
+  slug          String   @unique
+  isPublic      Boolean  @default(true)
+  viewCount     Int      @default(0)
+  cardId        String?
+  expiresAt     DateTime?
+  metadata      Json?    // OG tags, share config
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([slug])
+  @@index([userId])
+}
